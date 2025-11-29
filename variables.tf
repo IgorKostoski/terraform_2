@@ -34,3 +34,31 @@ variable "image_family" {
     type          = string
     default       = "ubuntu-2004-lts"
 }
+
+
+variable "env_config" {
+    description      = "Configuration map for different enviroments"
+    type             = map(object({
+        cores       = number
+        memory      = number
+        disk        = number
+    }))
+
+    default     = {
+        "staging"   = {
+            cores   = 2 
+            memory  = 2 
+            disk    = 10    
+        },
+        "production" = {
+            cores   = 4
+            memory  = 4
+            disk    = 20    
+        },
+        "default" = {
+      cores  = 2
+      memory = 2
+      disk   = 10
+        }
+    }
+}
